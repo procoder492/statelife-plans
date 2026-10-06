@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core */
+  --background: #F7F5EF;
+  --foreground: #18231E;
+
+  /* Brand */
+  --primary: #173C32;
+  --primary-hover: #0F3028;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary */
+  --secondary: #D8E0D9;
+  --secondary-foreground: #173C32;
+
+  /* Accent */
+  --accent: #B18A4A;
+  --accent-hover: #967238;
+  --accent-foreground: #FFFFFF;
+
+  /* Surfaces */
+  --card: #FFFDF8;
+  --card-foreground: #18231E;
+  --muted: #ECEAE2;
+  --muted-foreground: #66706A;
+
+  /* Borders */
+  --border: #D9D7CE;
+  --input: #D1D0C8;
+  --ring: #B18A4A;
+
+  /* Status */
+  --success: #3E6B52;
+  --warning: #A87832;
+  --danger: #A64B45;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================================
+   Navbar drawer transform
+   ------------------------------------------------------------
+   Tailwind v4's `translate-x-*` uses the CSS `translate` property,
+   which needs Chrome 104+ / Safari 14.1+. Older mobile browsers
+   silently ignore it. This uses the universal `transform` property
+   instead so it works on every device.
+   ============================================================ */
+.nav-drawer {
+  transform: translateX(-100%);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.nav-drawer[data-open="true"] {
+  transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+  .nav-drawer {
+    transform: translateX(100%);
+  }
+  .nav-drawer[data-open="true"] {
+    transform: translateX(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  .nav-drawer {
+    transition: none;
+  }
 }
