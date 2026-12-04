@@ -30,38 +30,39 @@ export type PlanWithVariants = {
   variants: PlanVariant[];
 };
 
-export type QuoteInput = {
-  variantId: string;
-  name: string;
-  age: number;
-  sumInsured: number;
-  riderIds: string[];
-};
-
 export type QuoteResult = {
-  plan: {
-    id: string;
-    code: string;
-    name: string;
-  };
-
+  plan: { id: string; code: string; name: string };
   variant: {
     id: string;
     code: string;
     displayName: string;
-    termYears: number;
+    termYears: number | null; 
   };
-
-  applicant: {
-    name: string;
-    age: number;
-  };
-
+  applicant: { name: string; age: number };
   sumInsured: number;
 
+  // Rate detail
+  baseRate: number;
+  adjustedRate: number;
+
+  // Line items
+  investmentAmount: number;
+  adb: number;
+  aib: number;
+  fib: number;
+
+  fibPercentage: number;
+  projectedBonus: number;
+
+  // Totals
   basePremium: number;
   riderPremium: number;
   totalPremium: number;
+
+  annualPremium: number;
+  hlyPremium: number;
+  monthlySaving: number;
+  dailySaving: number;
 
   riders: {
     id: string;
@@ -69,4 +70,14 @@ export type QuoteResult = {
     name: string;
     premium: number;
   }[];
+};
+
+export type QuoteInput = {
+  variantId: string;
+  name: string;
+  age: number;
+  sumInsured: number;
+  riderIds: string[];
+  isManualHLY?: boolean;
+  manualHLY?: number;
 };

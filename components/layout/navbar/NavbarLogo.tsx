@@ -1,6 +1,6 @@
 import Link from "next/link";
-
-export function NavbarLogo() {
+import Image from 'next/image';
+export const NavbarLogo = () => {
   return (
     <Link
       href="/"
@@ -9,9 +9,15 @@ export function NavbarLogo() {
     >
       <span
         aria-hidden="true"
-        className="flex size-9 shrink-0 items-center justify-center rounded-sm border border-[var(--primary)] bg-[var(--primary)] text-sm font-semibold tracking-[0.08em] text-[var(--primary-foreground)] transition-colors duration-200 group-hover:bg-[var(--primary-hover)]"
+        className="select-none"
       >
-        SL
+        <Image
+          className="select-none"
+          src={'/logo.jpeg'}
+          alt="Picture of the logo"
+          width={50}
+          height={50}
+        />
       </span>
 
       <span className="flex flex-col leading-none">

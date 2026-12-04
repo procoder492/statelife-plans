@@ -35,48 +35,74 @@ export function RiderSelector({
 
   return (
     <fieldset className="space-y-4" disabled={disabled}>
-      <div>
-        <legend className="text-sm font-semibold text-[var(--foreground)]">
-          Additional benefits
-        </legend>
+      <legend className="sr-only">Additional benefits</legend>
 
-        <p className="mt-1 text-sm leading-6 text-[var(--muted-foreground)]">
-          Select the additional benefits available with your
-          selected policy.
-        </p>
-      </div>
+      <p className="text-sm leading-6 text-[var(--muted-foreground)]">
+        Select the additional benefits available with your selected policy.
+      </p>
 
       <div className="space-y-3">
         {riders.map((rider) => {
           const checked = selectedIds.includes(rider.id);
+          const locked = rider.required;
 
           return (
             <label
               key={rider.id}
               className={[
-                "flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition",
+                "group flex items-start gap-4 rounded-[2px] border p-4 transition-all duration-200 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[var(--ring)]/20",
+                locked || disabled
+                  ? "cursor-not-allowed"
+                  : "cursor-pointer hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.995]",
                 checked
-                  ? "border-[var(--primary)] bg-[var(--secondary)]/30"
+                  ? "border-[var(--primary)] bg-[var(--secondary)]/40 ring-1 ring-[var(--primary)]"
                   : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--accent)]",
-                disabled ? "cursor-not-allowed opacity-60" : "",
+                disabled ? "opacity-60" : "",
               ].join(" ")}
             >
               <input
                 type="checkbox"
                 checked={checked}
-                disabled={disabled || rider.required}
+                disabled={disabled || locked}
                 onChange={() => toggleRider(rider)}
-                className="mt-1 size-4 shrink-0 accent-[var(--primary)]"
+                className="peer sr-only"
               />
+
+              {/* Custom checkbox */}
+              <span
+                aria-hidden="true"
+                className={[
+                  "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border-2 transition-all duration-200",
+                  checked
+                    ? "border-[var(--primary)] bg-[var(--primary)]"
+                    : "border-[var(--muted-foreground)]/40 bg-[var(--card)] group-hover:border-[var(--accent)]",
+                ].join(" ")}
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`transition-all duration-200 ${
+                    checked ? "scale-100 opacity-100" : "scale-50 opacity-0"
+                  }`}
+                >
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+              </span>
 
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-medium text-[var(--foreground)]">
+                  <span className="text-sm font-semibold text-[var(--foreground)]">
                     {rider.name}
                   </span>
 
-                  {rider.required && (
-                    <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-xs text-[var(--muted-foreground)]">
+                  {locked && (
+                    <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)]">
                       Required
                     </span>
                   )}

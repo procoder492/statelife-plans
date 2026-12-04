@@ -31,7 +31,7 @@ function getPlanSlug(code: string): string {
       return "golden-endowment";
 
     case "91":
-      return "platinum-plus";
+      return "platinum-91";
 
     default:
       return code.toLowerCase().replace(/\s+/g, "-");
